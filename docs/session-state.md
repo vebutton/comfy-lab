@@ -162,6 +162,9 @@
 - The success test and keep/drop decision stay in §5 for a later track; the Studio makes
   that test fair, the 16 GB M4 did not.
 - Host name and Tailscale address recorded only in `CLAUDE.local.md`.
+- Dropped two §5 Unscheduled lines as done (operator's call): capturing presenter
+  workflows after the event, and driving ComfyUI end to end via the HTTP API (done in
+  Track 1).
 
 **Commits**
 - `769cf14` Open Track 2 (STUDIO); plus this housekeeping commit.

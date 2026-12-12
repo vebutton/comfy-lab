@@ -98,8 +98,6 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 ## 5. Unscheduled
 Ideas that came up but aren't committed work. No ID until promoted into a track.
 
-- Capture the presenters' shared workflows and notes after the event (see §3 on licence).
-- Drive ComfyUI end to end from Claude Code via the HTTP API with API-format workflows.
 - Try comfy-cli alongside the Desktop app (custom nodes, model downloads, running workflows).
 - Try a community ComfyUI MCP server.
 - Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB, too much for 16 GB; look for a smaller fp8/GGUF variant and check its licence.
