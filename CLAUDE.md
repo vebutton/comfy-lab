@@ -105,19 +105,18 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-11-04, at the event):** Pre-flight passed; generated five images via the
-API (no repo changes beyond notes). Finding: Klein 4B is fast and photoreal but weak on
-art styles (Picasso cubism came out as facets painted over a realistic figure) and on
-celebrity likeness (generic face); SDXL rendered a recognisable public figure. No
-presenter models or workflows captured yet. Every TODO item is still closed.
+**Last (2026-12-12, planning only):** The SSD moved to the Mac Studio. Decided the
+Studio runs the ComfyUI backend headless and laptops are thin clients (browser UI + API);
+opened Track 2 (STUDIO), T-STUDIO-01 → 04, none started. ComfyUI is not yet installed on
+the Studio. Event-day finding still holds: Klein for speed/photoreal, SDXL for artist
+styles or likeness. No presenter models or workflows were captured.
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
-2. If at the event: pre-flight as usual (SSD mounted, Ollama/oMLX off, Desktop up,
-   `curl -s :8188/system_stats`). Default to Klein (`workflows/flux2-klein-4b-distilled-1024.*`)
-   for speed and photoreal scenes; use SDXL for artist styles or likeness.
-   New models the presenters need: register with licence before use.
-3. Capture presenter workflows and notes into `collateral/` (gitignored); nothing gets
+2. No working generation host until T-STUDIO-02 lands: the M4 has no models now. Default
+   to Klein (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes;
+   SDXL for artist styles or likeness. Register any new model with its licence first.
+3. Any presenter workflows and notes go in `collateral/` (gitignored); nothing gets
    committed until its licence is known (TODO.md §3).
 4. Track 2 (STUDIO) is open: start with T-STUDIO-01. The SSD now lives on the Studio, so
    the M4's Desktop app has no models; the event-day steps above no longer apply as-is.

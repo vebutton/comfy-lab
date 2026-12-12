@@ -138,3 +138,30 @@
 
 **Commits**
 - This housekeeping commit only.
+
+## 2026-12-12 — Studio planning session (no generation)
+
+**Done**
+- Checked state after the SSD moved to the Mac Studio: Tailscale shows the Studio
+  (macOS, tagged device) reachable; nothing answers on its `:8188`, and ComfyUI is not
+  installed there. `/Volumes/LLM-2TB` is gone from the M4; its Desktop app was still
+  running with no models.
+- Opened Track 2 — Studio GPU server (STUDIO) with T-STUDIO-01 → T-STUDIO-04. Resolved
+  the §3 "move to the Studio?" question; dropped the matching §5 line.
+
+**Decisions and reasoning**
+- Mounting the SSD over Tailscale (SMB) and running ComfyUI on the M4 was ruled out:
+  the M4's GPU would still do the work, with models loading over the network.
+- Architecture: ComfyUI backend runs headless on the Studio next to the SSD; laptops are
+  thin clients via the browser UI and the HTTP API. ComfyUI's frontend is a web page
+  served by the backend, so this is native — but the backend must be installed on the
+  Studio. Desktop on the M4 can't attach to a remote backend (as far as known), so the
+  browser tab replaces it.
+- Studio install: headless (manual or comfy-cli), runnable as a service — not the
+  Desktop app. Bind to the Tailscale address only.
+- The success test and keep/drop decision stay in §5 for a later track; the Studio makes
+  that test fair, the 16 GB M4 did not.
+- Host name and Tailscale address recorded only in `CLAUDE.local.md`.
+
+**Commits**
+- `769cf14` Open Track 2 (STUDIO); plus this housekeeping commit.

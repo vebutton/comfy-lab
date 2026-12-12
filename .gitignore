@@ -51,3 +51,6 @@ learnings.md
 *.pth
 *.bin
 *.gguf
+
+# Triage sheets — disposable local PDFs
+reminders/
