@@ -85,7 +85,16 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
   both generate at 1024 on the M4, with workflows in `workflows/`.
 - **Depends on:** Nothing — this is the first track.
 
-**Further tracks:** None yet. Add each as `### Track N — [Name] ([SLUG])` with the same
+### Track 2 — Studio GPU server (STUDIO)
+- **Objective:** The ComfyUI backend runs headless on the Mac Studio, next to the external
+  SSD (now attached there), and accepts connections only over Tailscale. Laptops are
+  thin clients: the browser UI at the Studio's address, plus the HTTP API for Claude Code.
+  No models run on the M4.
+- **Status:** Open (2026-12-12). T-STUDIO-01 → T-STUDIO-04, none started.
+- **Depends on:** Track 1. It may depend on an existing track: it reuses the SSD's model
+  layout and the saved workflows.
+
+**Further tracks:** Add each as `### Track N — [Name] ([SLUG])` with the same
 three fields and a matching section in `TODO.md`, stating whether it **may depend on an
 existing track** or **must stand alone**.
 
@@ -110,8 +119,9 @@ presenter models or workflows captured yet. Every TODO item is still closed.
    New models the presenters need: register with licence before use.
 3. Capture presenter workflows and notes into `collateral/` (gitignored); nothing gets
    committed until its licence is known (TODO.md §3).
-4. After the event: no track is open. Propose Track 2 (with IDs, by agreement) around the
-   success test and keep/drop decision — TODO.md §3 and §5 hold the candidates.
+4. Track 2 (STUDIO) is open: start with T-STUDIO-01. The SSD now lives on the Studio, so
+   the M4's Desktop app has no models; the event-day steps above no longer apply as-is.
+   The success test and keep/drop decision stay in TODO.md §5 as a later track.
 
 **Continuity reminders:**
 - Desktop's Klein 4B template ships with the *base* pipeline active and the distilled one
