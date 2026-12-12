@@ -103,5 +103,6 @@ Ideas that came up but aren't committed work. No ID until promoted into a track.
 - Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB, too much for 16 GB; look for a smaller fp8/GGUF variant and check its licence.
 - Short video clips with a small model (e.g. the lighter Wan variant).
 - Evaluate against the success test and decide whether to keep ComfyUI.
+
 ## 6. Archive
 Closed items whose resolution no longer informs current work.
