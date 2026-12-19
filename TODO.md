@@ -46,7 +46,7 @@
 - [x] T-STUDIO-01 Install ComfyUI headless on the Studio (manual or comfy-cli install, runnable as a service — not the Desktop app) with its model folder on the SSD (resolved 2026-12-18: git install of core 0.49.3 with Python 3.13 from uv, as the non-admin `comfy` account; LaunchDaemon `local.comfyui`; models read from the SSD — see `docs/setup.md`)
 - [x] T-STUDIO-02 Listen on the Tailscale address only; confirm the browser UI and `/system_stats` work from the M4 (resolved 2026-12-18: listens on localhost and the Tailscale address; needed `tcp:8188` in the tailnet policy, a firewall exception and Full Disk Access for the Python — see `docs/setup.md`)
 - [x] T-STUDIO-03 Re-run the SDXL and Klein workflows on the Studio via the API; record timings alongside the M4's in `docs/setup.md` (resolved 2026-12-18: both run at 1024 over Tailscale; Klein 2.0 s warm vs 64 s on the M4, SDXL 7.8 s vs 147 s — see `docs/setup.md`)
-- [ ] T-STUDIO-04 Update `docs/setup.md` and CLAUDE.md for the remote host: API base URL, outputs on the Studio (fetched via `/view`), and drop the M4-only memory rules
+- [x] T-STUDIO-04 Update `docs/setup.md` and CLAUDE.md for the remote host: API base URL, outputs on the Studio (fetched via `/view`), and drop the M4-only memory rules (resolved 2026-12-18: CLAUDE.md, `docs/setup.md` and `docs/requirements.md` point at the Studio server; M4 memory rules and the unload standing operation dropped)
 
 ## 2. Item detail
 
@@ -65,10 +65,8 @@
   offline use but has no models.
 - **T-STUDIO-02** — Done.
 - **T-STUDIO-03** — Done.
-- **T-STUDIO-04** — In progress: `docs/setup.md` has the Studio section. Left: CLAUDE.md
-  (API base URL, outputs fetched via `/view`, drop the M4-only memory rules) and the
-  M4-only standing operation in §4. Host name and address stay in `CLAUDE.local.md`;
-  committed docs say "the Studio" and use a placeholder.
+- **T-STUDIO-04** — Done. Host name and address stay in `CLAUDE.local.md`; committed docs
+  say "the Studio" and use a placeholder.
 
 ## 3. Open questions
 Each one names the item that will resolve it, or is marked accepted risk.
@@ -91,7 +89,6 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 
 | Operation | Cadence / trigger | Last run | Notes |
 |---|---|---|---|
-| Unload Ollama and oMLX models | Before every ComfyUI generation session | 2026-11-04 | All three share 16 GB; ComfyUI crawls or crashes otherwise |
 | Register new models and custom nodes | Whenever one is downloaded | 2026-11-03 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
 | Re-grant firewall and Full Disk Access for `comfy`'s Python | After any uv Python upgrade on the Studio | 2026-12-18 | Both are tied to the interpreter path; see `docs/setup.md` → Studio |
 | Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-12 | Gitignored internal snapshot; refresh via `/atlas-overview` |
@@ -101,7 +98,7 @@ Ideas that came up but aren't committed work. No ID until promoted into a track.
 
 - Try comfy-cli alongside the Desktop app (custom nodes, model downloads, running workflows).
 - Try a community ComfyUI MCP server.
-- Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB, too much for 16 GB; look for a smaller fp8/GGUF variant and check its licence.
+- Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB: too much for the M4, fine on the Studio. Check its licence first.
 - Short video clips with a small model (e.g. the lighter Wan variant).
 - Evaluate against the success test and decide whether to keep ComfyUI.
 

@@ -30,31 +30,34 @@ Large model files never live in the repo.
 
 ## Interface
 Claude Code CLI. Claude Code drives ComfyUI two ways:
-- **Local HTTP API** — submit workflows saved in *API format* to the server's prompt
-  endpoint and fetch the results (curl or small scripts). The Desktop app listens on
-  `127.0.0.1:8188` (see `docs/setup.md`).
+- **HTTP API** — submit workflows saved in *API format* to the Studio server's prompt
+  endpoint over Tailscale (`http://<studio-ip>:8188`; the address is in `CLAUDE.local.md`)
+  and fetch results with `/view` (curl or small scripts). See `docs/setup.md`.
+- **SSH** — `comfy-ts` reaches the `comfy` account that owns the install; anything needing
+  admin is written out for the operator to run.
 - **comfy-cli** — the official CLI for installs, custom nodes, model downloads and running
-  workflows. Optional alongside the Desktop app.
+  workflows. Optional; not installed.
 
 ## Key Integrations
-- ComfyUI Desktop (macOS, PyTorch on Apple Metal)
+- ComfyUI server on the Mac Studio (headless, PyTorch on Apple Metal). The M4 keeps the
+  Desktop app, without models.
 - Later, maybe: a community ComfyUI MCP server (TODO.md §5)
 
 ## Tech / Tooling
-- **ComfyUI install route:** the ComfyUI Desktop app (.dmg) on the M4 laptop.
+- **ComfyUI install:** a headless git install on the Mac Studio, run at boot by the
+  LaunchDaemon `local.comfyui` as the non-admin `comfy` account (`docs/setup.md`,
+  `studio/`).
 - **Repo stack:** no language toolchain yet. The repo holds docs, workflow JSON and, if
   needed, shell/curl scripts. If Python scripts become worthwhile, use **pyenv** + **uv**
   (commit `pyproject.toml`, `.python-version`, `uv.lock`); no venv, Poetry, Conda or Pipenv.
-- **Hardware:** an M4 laptop with 16 GB unified memory, shared with Ollama and oMLX. A
-  Mac Studio may take over later.
-- **Model storage:** the 2 TB external SSD (APFS, fast USB/Thunderbolt port). ComfyUI's
-  model folder points at it, so moving machines means plugging the drive in and
-  re-pointing — no re-downloading.
-- **Memory discipline:** ComfyUI is its own engine; it does not use Ollama or oMLX, but
-  all three share the 16 GB. Unload Ollama/oMLX models before generating.
-- **Realistic expectations on 16 GB:** SDXL runs well; quantised Flux runs slowly; video
-  only with small models (e.g. the lighter Wan variant), short clips, long waits. Heavy
-  work waits for the Studio.
+- **Hardware:** generation runs on the Mac Studio (M5 Ultra, 256 GB, shared with oMLX and
+  other services). Laptops are thin clients: the browser UI and the API over Tailscale.
+- **Model storage:** the 2 TB external SSD (APFS, Thunderbolt), attached to the Studio.
+  ComfyUI's `extra_model_paths.yaml` points at it, so moving machines means plugging the
+  drive in and re-pointing — no re-downloading.
+- **Speed and memory:** at 1024, Klein takes ~2 s and SDXL ~8 s warm; ComfyUI holds ~2 GB
+  with both loaded. Memory is no longer the constraint, so larger models and short video
+  are worth trying — licence first, then check memory against the Studio's other services.
 
 ## How to Work With This User
 - Quick and dirty is the point — favour getting something running over completeness.
@@ -64,9 +67,9 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
 ## Environment
 - First started: CLI
 - Date: 2026-11-03
-- Account: comfy-lab runs on the personal Claude subscription via the `claude-personal`
-  wrapper (`CLAUDE_CONFIG_DIR=~/.claude-personal`), not the default work login. Skills
-  and commands live in that config separately — missing ones mean the wrong account.
+- Account: either Claude login is fine for comfy-lab (the operator's call, 2026-12-18);
+  don't flag a mismatch. Commits must still use the personal git email (see
+  `CLAUDE.local.md`).
 
 ---
 
@@ -90,7 +93,8 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
   SSD (now attached there), and accepts connections only over Tailscale. Laptops are
   thin clients: the browser UI at the Studio's address, plus the HTTP API for Claude Code.
   No models run on the M4.
-- **Status:** Open (2026-12-12). T-STUDIO-01 → T-STUDIO-04, none started.
+- **Status:** Done (2026-12-18). T-STUDIO-01 → T-STUDIO-04 closed: ComfyUI 0.49.3 runs
+  headless on the Studio, reachable over Tailscale only; Klein ~2 s, SDXL ~8 s warm.
 - **Depends on:** Track 1. It may depend on an existing track: it reuses the SSD's model
   layout and the saved workflows.
 
@@ -105,33 +109,32 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-12, planning only):** The SSD moved to the Mac Studio. Decided the
-Studio runs the ComfyUI backend headless and laptops are thin clients (browser UI + API);
-opened Track 2 (STUDIO), T-STUDIO-01 → 04, none started. ComfyUI is not yet installed on
-the Studio. Event-day finding still holds: Klein for speed/photoreal, SDXL for artist
-styles or likeness. No presenter models or workflows were captured.
+**Last (2026-12-18):** Track 2 (STUDIO) done. ComfyUI runs headless on the Studio as the
+non-admin `comfy` account under a LaunchDaemon, models from the SSD, listening on
+Tailscale only. It needed three admin grants (tailnet port, firewall, Full Disk Access).
+Same workflows: Klein 2 s / SDXL 8 s warm vs 64 s / 147 s on the M4. Event-day finding
+still holds: Klein for speed/photoreal, SDXL for artist styles or likeness.
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
-2. No working generation host until T-STUDIO-02 lands: the M4 has no models now. Default
-   to Klein (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes;
-   SDXL for artist styles or likeness. Register any new model with its licence first.
+2. Generate on the Studio server (address in `CLAUDE.local.md`). Default to Klein
+   (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes; SDXL for
+   artist styles or likeness. Register any new model with its licence first.
 3. Any presenter workflows and notes go in `collateral/` (gitignored); nothing gets
    committed until its licence is known (TODO.md §3).
-4. Track 2 (STUDIO) is open: start with T-STUDIO-01. The SSD now lives on the Studio, so
-   the M4's Desktop app has no models; the event-day steps above no longer apply as-is.
-   The success test and keep/drop decision stay in TODO.md §5 as a later track.
+4. No track is open. The next candidate is the success test and keep/drop decision
+   (TODO.md §5) — propose it as Track 3 before starting work on it.
 
 **Continuity reminders:**
-- Desktop's Klein 4B template ships with the *base* pipeline active and the distilled one
-  bypassed (purple). Swap them (Node state → Normal/Bypass, or ⌘B) — including the Save
+- The Klein 4B template (Desktop and browser UI) ships with the *base* pipeline active
+  and the distilled one bypassed (purple). Swap them (Node state → Normal/Bypass, or ⌘B) — including the Save
   Image nodes. Steps/CFG live inside the subgraphs.
-- Memory: first Klein run at 1024 pushed swap to ~12.8 GB. Keep other engines and heavy
-  tabs closed; first image after launch is slow, then ~1 min each. Before switching
-  models, `POST :8188/free` `{"unload_models":true,"free_memory":true}` (swap fell
-  12.8 → 5.6 GB going Klein → SDXL).
-- API-submitted runs don't appear on the Desktop canvas — only in the Queue/Assets
-  sidebar and `~/ComfyUI-Shared/output/`. `open` the file for the operator.
+- Studio server: if model lists come back empty, it's Full Disk Access — test as the
+  daemon, not over SSH (SSH has its own grant). After a uv Python upgrade, redo the
+  firewall exception and Full Disk Access (`docs/setup.md` → Studio).
+- API-submitted runs don't appear on the canvas, only in the Queue/Assets sidebar. Files
+  land in `~comfy/ComfyUI/output/` on the Studio: fetch with `/view` into `output/`
+  (gitignored) and `open` them for the operator.
 - API submissions: change the seed each time (else cached); for SDXL edit the negative
   prompt (node 11 still says "color", from the statue test) and keep prompts short with
   the subject first — a long object list made SDXL drop the person entirely.

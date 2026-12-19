@@ -32,14 +32,16 @@ Tasks and open questions live in [TODO.md](../TODO.md), not here.
 - Known: Flux Dev is non-commercial.
 
 ### Automation interface
-- ComfyUI's local HTTP API: POST an API-format workflow to the prompt endpoint, then
-  retrieve outputs. Port to confirm on the Desktop app (possibly 8000; standard 8188).
+- ComfyUI's HTTP API: POST an API-format workflow to the prompt endpoint, then
+  retrieve outputs with `/view`. The server is on the Studio, port 8188, over Tailscale
+  (`docs/setup.md`).
 - comfy-cli: optional, for installs, custom nodes, model downloads and running workflows.
 
 ### Resource constraints
-- 16 GB unified memory shared with Ollama and oMLX. Unload their models before generating.
-- Expected on 16 GB: SDXL runs well; quantised Flux slow; video only with small models,
-  short clips, long waits.
+- Generation runs on the Mac Studio (256 GB, shared with oMLX and other services); memory
+  is no longer the constraint for the current models. Timings: `docs/setup.md`.
+- The M4's 16 GB limits (SDXL fine, quantised Flux slow, video barely) applied to
+  Track 1 only.
 
 ## Track 1 — Event-ready M4
 
