@@ -3,6 +3,24 @@
 Short how-tos for the Studio server. Background and reasoning: [setup.md](setup.md).
 `<studio-ip>` is in `CLAUDE.local.md`. None of this needs admin unless marked.
 
+## Before a session: free memory on the Studio
+oMLX shares the Studio's memory. Two large models were loaded alongside ComfyUI on
+2026-12-19. Check, then unload any big ones you don't need (`$OMLX_STUDIO_API_KEY` is set
+on the operator's laptops; `<studio>` is oMLX's HTTPS host name on the Studio):
+
+```sh
+curl -s -H "Authorization: Bearer $OMLX_STUDIO_API_KEY" https://<studio>/v1/models/status
+curl -s -X POST -H "Authorization: Bearer $OMLX_STUDIO_API_KEY" https://<studio>/v1/models/<model-id>/unload
+```
+
+ComfyUI's equivalent unloads **all** its models (no per-model unload); they reload from
+the SSD on the next run (Klein ~12 s, SDXL ~14 s cold):
+
+```sh
+curl -s -X POST http://<studio-ip>:8188/free -H 'Content-Type: application/json' \
+  -d '{"unload_models":true,"free_memory":true}'
+```
+
 ## Download a model onto the Studio
 The browser UI can't do it: the web UI's "missing models" download saves to *your
 laptop*, and ComfyUI-Manager isn't installed. Download **on the Studio, as `comfy`**

@@ -127,7 +127,9 @@ Studio too (its first API runs worked).
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
-   `git pull` first: the Air clone may have pushed.
+   `git pull` first: the Air clone may have pushed. Then ask the operator to check oMLX's
+   loaded models on the Studio and unload any large ones before generating (commands in
+   `docs/comfyui-cheatsheet.md` → Before a session).
 2. Generate on the Studio server (address in `CLAUDE.local.md`). Default to Klein
    (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes; SDXL for
    artist styles or likeness. Register any new model with its licence first.
