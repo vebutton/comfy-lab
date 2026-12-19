@@ -146,6 +146,9 @@ speed/photoreal, SDXL for artist styles or likeness.
 - Studio server: if model lists come back empty, it's Full Disk Access — test as the
   daemon, not over SSH (SSH has its own grant). After a uv Python upgrade, redo the
   firewall exception and Full Disk Access (`docs/setup.md` → Studio).
+- Every API run carries its UI workflow (`extra_data.extra_pnginfo.workflow` in the
+  `/prompt` body, edited to match the run), so the operator can load it from the Queue
+  sidebar and it's embedded in the output — no "magic" background runs.
 - API-submitted runs don't appear on the canvas, only in the Queue/Assets sidebar. Files
   land in `~comfy/ComfyUI/output/` on the Studio: fetch with `/view` into `output/`
   (gitignored) and `open` them for the operator.
