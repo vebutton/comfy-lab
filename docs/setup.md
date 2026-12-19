@@ -105,3 +105,21 @@ with new prompts each time (prompt encoding not cached). SDXL 1024 after `POST /
 `curl -X POST :8188/free -H 'Content-Type: application/json' -d '{"unload_models":true,"free_memory":true}'`.
 Images submitted through the API appear in Desktop's Queue/Assets sidebar, not on the
 canvas; files land in `~/ComfyUI-Shared/output/`.
+
+## Performance on the Studio (M5 Ultra, 80-core GPU, 256 GB)
+Measured 2026-12-18 (T-STUDIO-03) over the API from the M4 via Tailscale, with the same
+workflow files as on the M4, a new seed each run. Server-side times, as above. "Cold" is
+the first run after `POST /free`, so it includes loading the models from the SSD.
+
+| Run (1024×1024) | Studio | M4 | Speed-up |
+|---|---|---|---|
+| Klein cold | 12.1 s | 84.3 s | ~7× |
+| Klein warm (same prompt) | 2.0 s | 64.2 s | ~32× |
+| Klein new prompt | 3.5 s | 94–104 s | ~28× |
+| SDXL cold | 14.4 s | 154 s (after `/free`) | ~11× |
+| SDXL warm | 7.8 s | 146.7 s | ~19× |
+
+Memory is no constraint here: ComfyUI sat at about 2 GB resident after the runs, and both
+models can stay loaded alongside the other services. `/free` is only needed to measure a
+cold start. Outputs stay on the Studio (`~comfy/ComfyUI/output/`); fetch them with
+`curl -o <file> "<base>/view?filename=<name>&type=output"`.

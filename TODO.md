@@ -45,7 +45,7 @@
 ### STUDIO — Track 2: Studio GPU server
 - [x] T-STUDIO-01 Install ComfyUI headless on the Studio (manual or comfy-cli install, runnable as a service — not the Desktop app) with its model folder on the SSD (resolved 2026-12-18: git install of core 0.49.3 with Python 3.13 from uv, as the non-admin `comfy` account; LaunchDaemon `local.comfyui`; models read from the SSD — see `docs/setup.md`)
 - [x] T-STUDIO-02 Listen on the Tailscale address only; confirm the browser UI and `/system_stats` work from the M4 (resolved 2026-12-18: listens on localhost and the Tailscale address; needed `tcp:8188` in the tailnet policy, a firewall exception and Full Disk Access for the Python — see `docs/setup.md`)
-- [ ] T-STUDIO-03 Re-run the SDXL and Klein workflows on the Studio via the API; record timings alongside the M4's in `docs/setup.md`
+- [x] T-STUDIO-03 Re-run the SDXL and Klein workflows on the Studio via the API; record timings alongside the M4's in `docs/setup.md` (resolved 2026-12-18: both run at 1024 over Tailscale; Klein 2.0 s warm vs 64 s on the M4, SDXL 7.8 s vs 147 s — see `docs/setup.md`)
 - [ ] T-STUDIO-04 Update `docs/setup.md` and CLAUDE.md for the remote host: API base URL, outputs on the Studio (fetched via `/view`), and drop the M4-only memory rules
 
 ## 2. Item detail
@@ -64,7 +64,7 @@
 - **T-STUDIO-01** — Done. No custom nodes yet. The M4's Desktop install stays for
   offline use but has no models.
 - **T-STUDIO-02** — Done.
-- **T-STUDIO-03** — Next up. Outputs land on the Studio; fetch them with `/view`.
+- **T-STUDIO-03** — Done.
 - **T-STUDIO-04** — In progress: `docs/setup.md` has the Studio section. Left: CLAUDE.md
   (API base URL, outputs fetched via `/view`, drop the M4-only memory rules) and the
   M4-only standing operation in §4. Host name and address stay in `CLAUDE.local.md`;
