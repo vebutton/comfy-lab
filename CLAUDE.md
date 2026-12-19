@@ -18,6 +18,8 @@ Large model files never live in the repo.
   planning any work.
 - **Model and node registers:** [docs/models.md](docs/models.md),
   [docs/custom-nodes.md](docs/custom-nodes.md)
+- **Quick hints (model downloads, API calls, UI quirks):**
+  [docs/comfyui-cheatsheet.md](docs/comfyui-cheatsheet.md)
 - **Internal details:** `CLAUDE.local.md` — gitignored, read it every session. (Holds the
   user's name and employer, accounts and identities, the event date and location.)
 
