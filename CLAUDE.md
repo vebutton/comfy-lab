@@ -70,6 +70,10 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
 - Account: either Claude login is fine for comfy-lab (the operator's call, 2026-12-18);
   don't flag a mismatch. Commits must still use the personal git email (see
   `CLAUDE.local.md`).
+- Machines: the M4 (original), and a MacBook Air M1 clone (CLI, 2026-12-19). Clones on
+  other laptops are thin clients for running ComfyUI sessions against the Studio, not for
+  changing the repo. Any repo change goes on a branch and lands through a pull request —
+  never commit straight to `main`.
 
 ---
 
