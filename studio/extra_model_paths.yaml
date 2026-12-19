@@ -1,0 +1,26 @@
+# Models live on the external SSD (shared layout with the M4 Desktop install).
+ssd:
+    base_path: /Volumes/LLM-2TB/comfyui/
+    is_default: true
+    checkpoints: models/checkpoints/
+    diffusion_models: |
+        models/diffusion_models/
+        models/unet/
+    text_encoders: |
+        models/text_encoders/
+        models/clip/
+    clip_vision: models/clip_vision/
+    vae: models/vae/
+    loras: models/loras/
+    controlnet: models/controlnet/
+    upscale_models: models/upscale_models/
+    embeddings: models/embeddings/
+    hypernetworks: models/hypernetworks/
+    style_models: models/style_models/
+    gligen: models/gligen/
+    photomaker: models/photomaker/
+    model_patches: models/model_patches/
+    latent_upscale_models: models/latent_upscale_models/
+    audio_encoders: models/audio_encoders/
+    diffusers: models/diffusers/
+    configs: models/configs/

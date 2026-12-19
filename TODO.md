@@ -43,8 +43,8 @@
 - [x] T-EVENT-06 (if time) Download a quantised Flux model plus any required custom node; register both (resolved 2026-11-03: FLUX.2 [klein] 4B distilled instead — Apache 2.0, native, no custom node; 64 s warm at 1024; workflow saved, API verified)
 
 ### STUDIO — Track 2: Studio GPU server
-- [ ] T-STUDIO-01 Install ComfyUI headless on the Studio (manual or comfy-cli install, runnable as a service — not the Desktop app) with its model folder on the SSD
-- [ ] T-STUDIO-02 Listen on the Tailscale address only; confirm the browser UI and `/system_stats` work from the M4
+- [x] T-STUDIO-01 Install ComfyUI headless on the Studio (manual or comfy-cli install, runnable as a service — not the Desktop app) with its model folder on the SSD (resolved 2026-12-18: git install of core 0.49.3 with Python 3.13 from uv, as the non-admin `comfy` account; LaunchDaemon `local.comfyui`; models read from the SSD — see `docs/setup.md`)
+- [x] T-STUDIO-02 Listen on the Tailscale address only; confirm the browser UI and `/system_stats` work from the M4 (resolved 2026-12-18: listens on localhost and the Tailscale address; needed `tcp:8188` in the tailnet policy, a firewall exception and Full Disk Access for the Python — see `docs/setup.md`)
 - [ ] T-STUDIO-03 Re-run the SDXL and Klein workflows on the Studio via the API; record timings alongside the M4's in `docs/setup.md`
 - [ ] T-STUDIO-04 Update `docs/setup.md` and CLAUDE.md for the remote host: API base URL, outputs on the Studio (fetched via `/view`), and drop the M4-only memory rules
 
@@ -61,14 +61,14 @@
   plus ComfyUI-GGUF.
 
 ### STUDIO
-- **T-STUDIO-01** — Not started. Next up. Reinstall any custom nodes on the Studio (none
-  so far). The M4's Desktop install can stay for offline use but has no models now.
-- **T-STUDIO-02** — Not started; depends on T-STUDIO-01. Keep 8188 off the public
-  interface: bind to the Tailscale address (`--listen <tailscale-ip>`), not `0.0.0.0`
-  unless the Studio's firewall blocks it elsewhere.
-- **T-STUDIO-03** — Not started; depends on T-STUDIO-02.
-- **T-STUDIO-04** — Not started; depends on T-STUDIO-02. Host name and address stay in
-  `CLAUDE.local.md`; committed docs say "the Studio" and use a placeholder.
+- **T-STUDIO-01** — Done. No custom nodes yet. The M4's Desktop install stays for
+  offline use but has no models.
+- **T-STUDIO-02** — Done.
+- **T-STUDIO-03** — Next up. Outputs land on the Studio; fetch them with `/view`.
+- **T-STUDIO-04** — In progress: `docs/setup.md` has the Studio section. Left: CLAUDE.md
+  (API base URL, outputs fetched via `/view`, drop the M4-only memory rules) and the
+  M4-only standing operation in §4. Host name and address stay in `CLAUDE.local.md`;
+  committed docs say "the Studio" and use a placeholder.
 
 ## 3. Open questions
 Each one names the item that will resolve it, or is marked accepted risk.
@@ -93,6 +93,7 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 |---|---|---|---|
 | Unload Ollama and oMLX models | Before every ComfyUI generation session | 2026-11-04 | All three share 16 GB; ComfyUI crawls or crashes otherwise |
 | Register new models and custom nodes | Whenever one is downloaded | 2026-11-03 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
+| Re-grant firewall and Full Disk Access for `comfy`'s Python | After any uv Python upgrade on the Studio | 2026-12-18 | Both are tied to the interpreter path; see `docs/setup.md` → Studio |
 | Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-12 | Gitignored internal snapshot; refresh via `/atlas-overview` |
 
 ## 5. Unscheduled

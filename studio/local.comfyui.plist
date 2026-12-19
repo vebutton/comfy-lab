@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  comfy-lab: headless ComfyUI backend as a system LaunchDaemon (T-STUDIO-01/02).
+  Runs as the non-admin `comfy` account at boot, with nobody logged in.
+  Installed by the operator (admin) at /Library/LaunchDaemons/, root:wheel 644.
+  /Users/comfy/run-comfyui.sh waits for the SSD and Tailscale, then execs ComfyUI
+  listening on 127.0.0.1 and the Tailscale address only, port 8188.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.comfyui</string>
+
+    <key>UserName</key>
+    <string>comfy</string>
+    <key>GroupName</key>
+    <string>staff</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/comfy/run-comfyui.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/comfy/ComfyUI</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>/Users/comfy</string>
+        <key>USER</key>
+        <string>comfy</string>
+        <key>LOGNAME</key>
+        <string>comfy</string>
+        <key>LANG</key>
+        <string>en_US.UTF-8</string>
+        <key>PATH</key>
+        <string>/Users/comfy/ComfyUI/.venv/bin:/Users/comfy/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <key>ExitTimeOut</key>
+    <integer>60</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/comfy/logs/comfyui.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/comfy/logs/comfyui.err.log</string>
+</dict>
+</plist>

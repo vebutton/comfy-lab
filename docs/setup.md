@@ -1,4 +1,4 @@
-# Setup — ComfyUI on this machine
+# Setup — ComfyUI
 
 ## Model storage (external SSD)
 - Volume: `/Volumes/LLM-2TB` — APFS, 2 TB, PCI-Express (Thunderbolt) link. Shared with
@@ -14,8 +14,57 @@
     text_encoders/  clip/  clip_vision/
     vae/  loras/  controlnet/  upscale_models/  embeddings/
   ```
+- Ownership: every file on the drive shows as owned by whoever is looking, so any
+  account on the host (including `comfy`) reads and writes it without permission changes.
 
-## ComfyUI Desktop
+## ComfyUI on the Studio (headless server)
+Installed 2026-12-18 (T-STUDIO-01, T-STUDIO-02). Runs as the hidden, non-admin `comfy`
+account ([studio-account.md](studio-account.md)); no Desktop app. The drive is attached to
+the Studio.
+
+- **Versions:** ComfyUI core 0.49.3 (git checkout of the release tag, `~comfy/ComfyUI`),
+  frontend 1.61.21, Python 3.13.18 (uv-managed), PyTorch 2.16.0 with MPS. uv 0.14.0 in
+  `~comfy/.local/bin`. No custom nodes.
+- **Address:** `http://<studio-ip>:8188`, browser UI and API on the same port. Listens on
+  `127.0.0.1` and the Studio's Tailscale address only. The real address is in
+  `CLAUDE.local.md`.
+- **Models:** `~comfy/ComfyUI/extra_model_paths.yaml` points at `/Volumes/LLM-2TB/comfyui/`
+  with `is_default: true`, so downloads land on the SSD.
+- **Output:** `~comfy/ComfyUI/output/` on the Studio's internal disk. Fetch results with
+  `GET /view?filename=<name>&type=output`.
+- **Service:** `/Library/LaunchDaemons/local.comfyui.plist` (root:wheel 644) runs
+  `~comfy/run-comfyui.sh` as `comfy` at boot. The script waits up to 5 min for the SSD and
+  the Tailscale address, then starts ComfyUI. launchd restarts it after a crash, not after
+  a clean stop. Logs: `~comfy/logs/comfyui.{out,err}.log`.
+- **Control** (admin SSH alias): restart `sudo launchctl kickstart -k system/local.comfyui`;
+  stop `sudo launchctl bootout system/local.comfyui`; state
+  `launchctl print system/local.comfyui`.
+- Reference copies of the plist, start script and model-paths file: [`studio/`](../studio/).
+
+### Grants outside the account (admin, one-time)
+The install needs no admin. Getting it reachable and reading the SSD took three grants,
+each found by testing:
+
+1. **Tailscale policy:** `tcp:8188` added for the Studio's tag. The policy lists ports per
+   tag, so a new service port needs adding.
+2. **macOS Application Firewall** (on, stealth mode): uv's Python is ad-hoc signed, so the
+   firewall never allows it automatically, and nobody is logged in as `comfy` to click
+   Allow. Blocked connections time out with no error. Fix:
+   `socketfilterfw --add <python>` then `--unblockapp <python>`.
+3. **Full Disk Access** for the same Python (System Settings → Privacy & Security → Full
+   Disk Access → + → ⌘⇧G and paste the path). Without it the daemon can see the SSD's
+   folders exist but cannot list them: TCC refuses `SystemPolicyRemovableVolumes` to
+   background processes, and ComfyUI's model lists come back empty with no error. SSH
+   sessions are not affected (Remote Login has its own grant), so test as the daemon,
+   not over SSH. Diagnose with `log show --predicate 'subsystem == "com.apple.TCC"'`.
+
+Grants 2 and 3 are tied to the interpreter path,
+`~comfy/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/bin/python3.13`.
+A uv Python upgrade changes it: redo both, then restart the daemon.
+
+## ComfyUI Desktop (M4)
+The M4 no longer has the drive, so this install has no models.
+
 - Desktop app 1.1.8, ComfyUI core 0.44.0, frontend 1.57.6 (Express install, 2026-11-03).
 - API: `http://127.0.0.1:8188` (localhost only). Check with `curl -s :8188/system_stats`.
 - Install (Python venv, code): `~/ComfyUI-Installs/ComfyUI/` — internal disk.
