@@ -168,3 +168,64 @@
 
 **Commits**
 - `769cf14` Open Track 2 (STUDIO); plus this housekeeping commit.
+
+## 2026-12-18 — Track 2 build: headless ComfyUI on the Studio
+
+**Done**
+- `comfy` service account created on the Studio with the `macos-service-account` skill:
+  standard user, hidden, password `*`, key-only SSH (`~/.ssh/comfy_studio_ed25519`,
+  alias `comfy-ts`), added to `com.apple.access_ssh` (the group exists there, members
+  `hermes`, `coder`). The operator ran the admin block; `verify.sh` gave 13/13 PASS.
+  Record: `docs/studio-account.md`.
+- T-STUDIO-01: as `comfy`, with no sudo: uv 0.14.0 into `~/.local/bin`
+  (`UV_NO_MODIFY_PATH=1`), ComfyUI cloned and pinned to release tag v0.49.3, Python
+  3.13.18 via `uv python install`, `.venv` with PyTorch 2.16.0 plus requirements
+  (frontend 1.61.21). MPS checked over SSH before going further. `extra_model_paths.yaml`
+  points at the SSD with `is_default: true`. LaunchDaemon `local.comfyui` (modelled on
+  agora's hermes plist: KeepAlive SuccessfulExit=false, ThrottleInterval 30) runs
+  `~comfy/run-comfyui.sh`, which waits for the SSD and the Tailscale address.
+- T-STUDIO-02: listens on 127.0.0.1 and the Tailscale address; browser UI and API reachable
+  from the M4.
+- T-STUDIO-03: Klein 12.1 s cold / 2.0 s warm / 3.5 s new prompt; SDXL 14.4 s cold /
+  7.8 s warm (M4: 84 / 64 / 94–104, 154 / 147). Studio is an M5 Ultra, 80-core GPU,
+  256 GB. ComfyUI ~2 GB resident afterwards. Outputs checked visually (bicycle, statue).
+- T-STUDIO-04: CLAUDE.md, `docs/setup.md`, `docs/requirements.md` and TODO.md now point
+  at the Studio; M4 memory rules and the unload standing operation dropped. Reference
+  copies of the plist, start script and model paths in `studio/`.
+
+**Decisions and reasoning**
+- Manual git install, not Desktop or comfy-cli: a headless daemon under a non-admin
+  account. The web frontend ships as a pip package served on the same port; it has no
+  runtime cost and is hard to remove, so it stays (useful for debugging and API export).
+- System LaunchDaemon with `UserName=comfy`, not a LaunchAgent: a hidden account never
+  has a GUI session, so its LaunchAgents would never load. Label `local.*`, matching
+  `local.omlx` and `local.macmon`.
+- Pinned to a release tag rather than master; Python 3.13, the middle of ComfyUI's
+  recommended 3.12–3.14.
+- Record committed in `docs/` with host placeholders (agora confirmed this pattern);
+  real address and aliases only in `CLAUDE.local.md`.
+- Claude account: the operator runs comfy-lab on the work subscription on the M4 and is
+  fine with it; only the git email must be personal (already set repo-local). The
+  CLAUDE.md Environment line now says so; memory banked in the work config.
+
+**Ruled out / found by testing**
+- Connections from the M4 timed out. Two causes, both needed fixing: the tailnet policy
+  lists ports per tag (8188 added by the operator; an early claim that Tailscale was
+  fine because 443/8443/9090 connected was wrong, since a port-list policy looks the
+  same), and the macOS firewall (on, stealth) blocked the ad-hoc-signed uv Python
+  (`socketfilterfw --add/--unblockapp` by the operator).
+- Model lists came back empty under the daemon but not over SSH. The TCC log showed
+  `SystemPolicyRemovableVolumes` refused "in background session"; the start script's
+  `-d` check passed because stat is allowed, listing is not. Fixed with Full Disk Access
+  for the interpreter, added by path (an existing "python3.13" entry was ambiguous:
+  the denial had created a disabled entry for the same path). Alternative considered:
+  copy models to the internal disk (no grant, but two copies).
+- SSD ownership: files show as owned by whoever is looking (not a UID match, as first
+  guessed; M4 UID 501, `comfy` 504), so no chmod was needed.
+
+**Observed**
+- Log noise judged harmless: AIMDO "assuming Nvidia", no triton backend.
+
+**Commits**
+- `47a07d1` T-STUDIO-01/02 (setup doc, account record, `studio/`), `09a2e24` T-STUDIO-03
+  timings, `e506d58` T-STUDIO-04; plus this housekeeping commit. All pushed.
