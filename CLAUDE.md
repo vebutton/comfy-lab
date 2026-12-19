@@ -98,6 +98,14 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
 - **Depends on:** Track 1. It may depend on an existing track: it reuses the SSD's model
   layout and the saved workflows.
 
+### Track 3 — Success test and keep/drop (EVAL)
+- **Objective:** Define one concrete success test, run it on the Studio server, and make
+  the keep/drop call on ComfyUI, so the lab ends in a decision rather than open-ended
+  tinkering.
+- **Status:** Open (2026-12-18). T-EVAL-01 → T-EVAL-03; nothing started.
+- **Depends on:** Track 2. It may depend on an existing track: it runs on the Studio
+  server and the saved workflows.
+
 **Further tracks:** Add each as `### Track N — [Name] ([SLUG])` with the same
 three fields and a matching section in `TODO.md`, stating whether it **may depend on an
 existing track** or **must stand alone**.
@@ -109,11 +117,11 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-18):** Track 2 (STUDIO) done. ComfyUI runs headless on the Studio as the
-non-admin `comfy` account under a LaunchDaemon, models from the SSD, listening on
-Tailscale only. It needed three admin grants (tailnet port, firewall, Full Disk Access).
-Same workflows: Klein 2 s / SDXL 8 s warm vs 64 s / 147 s on the M4. Event-day finding
-still holds: Klein for speed/photoreal, SDXL for artist styles or likeness.
+**Last (2026-12-18, late):** Short triage session. Triage sheet v2 made (`reminders/`,
+gitignored). Track 3 (EVAL) opened with T-EVAL-01 → T-EVAL-03; the stale presenter
+question closed; the SDXL workflow's negative prompt no longer says "color". Earlier the
+same day Track 2 (STUDIO) finished: Klein 2 s / SDXL 8 s warm on the Studio. Klein for
+speed/photoreal, SDXL for artist styles or likeness.
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
@@ -122,8 +130,8 @@ still holds: Klein for speed/photoreal, SDXL for artist styles or likeness.
    artist styles or likeness. Register any new model with its licence first.
 3. Any presenter workflows and notes go in `collateral/` (gitignored); nothing gets
    committed until its licence is known (TODO.md §3).
-4. No track is open. The next candidate is the success test and keep/drop decision
-   (TODO.md §5) — propose it as Track 3 before starting work on it.
+4. Track 3 (EVAL) is open: start with T-EVAL-01, defining the success test with the
+   operator (draft: three slide-ready images, faster than a hosted tool).
 
 **Continuity reminders:**
 - The Klein 4B template (Desktop and browser UI) ships with the *base* pipeline active
@@ -135,9 +143,8 @@ still holds: Klein for speed/photoreal, SDXL for artist styles or likeness.
 - API-submitted runs don't appear on the canvas, only in the Queue/Assets sidebar. Files
   land in `~comfy/ComfyUI/output/` on the Studio: fetch with `/view` into `output/`
   (gitignored) and `open` them for the operator.
-- API submissions: change the seed each time (else cached); for SDXL edit the negative
-  prompt (node 11 still says "color", from the statue test) and keep prompts short with
-  the subject first — a long object list made SDXL drop the person entirely.
+- API submissions: change the seed each time (else cached). For SDXL keep prompts short
+  with the subject first — a long object list made SDXL drop the person entirely.
 - Real-person likenesses (celebrities, politicians): label as AI-generated; keep out of
   work-facing material (publicity rights, implied endorsement).
 - Pull workflows from server history (`/history` → `prompt[2]` = API, `prompt[3]

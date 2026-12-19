@@ -125,10 +125,10 @@
         "ver": "0.33.0"
       },
       "widgets_values": [
-        "color, colored, lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature\n"
+        "lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature\n"
       ],
       "widgets_values_named": {
-        "text": "color, colored, lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature\n"
+        "text": "lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature\n"
       },
       "color": "#223",
       "bgcolor": "#335"

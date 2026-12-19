@@ -48,6 +48,11 @@
 - [x] T-STUDIO-03 Re-run the SDXL and Klein workflows on the Studio via the API; record timings alongside the M4's in `docs/setup.md` (resolved 2026-12-18: both run at 1024 over Tailscale; Klein 2.0 s warm vs 64 s on the M4, SDXL 7.8 s vs 147 s — see `docs/setup.md`)
 - [x] T-STUDIO-04 Update `docs/setup.md` and CLAUDE.md for the remote host: API base URL, outputs on the Studio (fetched via `/view`), and drop the M4-only memory rules (resolved 2026-12-18: CLAUDE.md, `docs/setup.md` and `docs/requirements.md` point at the Studio server; M4 memory rules and the unload standing operation dropped)
 
+### EVAL — Track 3: Success test and keep/drop
+- [ ] T-EVAL-01 Define one concrete success test and record it in `docs/requirements.md`
+- [ ] T-EVAL-02 Run the success test on the Studio server and record the results
+- [ ] T-EVAL-03 Make the keep/drop call on ComfyUI and record it with its reasoning
+
 ## 2. Item detail
 
 ### PROJ
@@ -68,14 +73,24 @@
 - **T-STUDIO-04** — Done. Host name and address stay in `CLAUDE.local.md`; committed docs
   say "the Studio" and use a placeholder.
 
+### EVAL
+- **T-EVAL-01** — Next. Starting draft: three slide-ready images, faster than a hosted
+  tool. Resolves the "What counts as success?" question (§3). Decide whether any §5
+  idea (Z-Image Turbo, short video, MCP server) belongs in the test.
+- **T-EVAL-02** — Waits on T-EVAL-01. Klein for speed/photoreal, SDXL for styles or
+  likeness; register any new model with its licence first.
+- **T-EVAL-03** — Waits on T-EVAL-02. The operator's call.
+
 ## 3. Open questions
 Each one names the item that will resolve it, or is marked accepted risk.
 
 - **What counts as success?** One concrete test, e.g. three slide-ready images faster
-  than a hosted tool. Unresolved; decide after the event (§5 evaluation).
+  than a hosted tool. Resolved by T-EVAL-01.
 - **Which model licences allow work use?** Flux Dev is non-commercial. Resolved per model
   as each lands in `docs/models.md` (T-EVENT-04, T-EVENT-06).
-- **Which custom nodes and models will the presenters need?** Answered at the event.
+- ~~**Which custom nodes and models will the presenters need?**~~ Closed 2026-12-18 as
+  overtaken: the event has passed and no presenter list was recorded. New models and
+  nodes are registered as they arrive (§4).
 - ~~**Desktop app API port** — 8000 or 8188?~~ Resolved by T-EVENT-02: 8188.
 - **Can presenter content be committed to a public repo?** Depends on what they share and
   under what licence. Until known, keep it in `collateral/` (gitignored).
@@ -91,7 +106,7 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 |---|---|---|---|
 | Register new models and custom nodes | Whenever one is downloaded | 2026-11-03 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
 | Re-grant firewall and Full Disk Access for `comfy`'s Python | After any uv Python upgrade on the Studio | 2026-12-18 | Both are tied to the interpreter path; see `docs/setup.md` → Studio |
-| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-12 | Gitignored internal snapshot; refresh via `/atlas-overview` |
+| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-18 | Gitignored internal snapshot; refresh via `/atlas-overview` |
 
 ## 5. Unscheduled
 Ideas that came up but aren't committed work. No ID until promoted into a track.
@@ -100,7 +115,6 @@ Ideas that came up but aren't committed work. No ID until promoted into a track.
 - Try a community ComfyUI MCP server.
 - Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB: too much for the M4, fine on the Studio. Check its licence first.
 - Short video clips with a small model (e.g. the lighter Wan variant).
-- Evaluate against the success test and decide whether to keep ComfyUI.
 
 ## 6. Archive
 Closed items whose resolution no longer informs current work.

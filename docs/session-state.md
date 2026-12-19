@@ -229,3 +229,24 @@
 **Commits**
 - `47a07d1` T-STUDIO-01/02 (setup doc, account record, `studio/`), `09a2e24` T-STUDIO-03
   timings, `e506d58` T-STUDIO-04; plus this housekeeping commit. All pushed.
+
+## 2026-12-18 (late) — Triage sheet and Track 3 opening
+
+**Done**
+- Triage sheet v2 rendered (`reminders/`, gitignored) from CLAUDE.md, TODO.md and v1.
+- Closed the TODO.md §3 question "Which custom nodes and models will the presenters
+  need?" as overtaken: the event passed and no presenter list was recorded.
+- Track 3 (EVAL) opened in CLAUDE.md and TODO.md: T-EVAL-01 define the success test,
+  T-EVAL-02 run it on the Studio, T-EVAL-03 keep/drop call. The Unscheduled
+  "Evaluate against the success test" line moved into it; the "What counts as success?"
+  question now points at T-EVAL-01.
+- `workflows/sdxl-basic-1024.*`: dropped "color, colored" from the negative prompt
+  (node 11), left over from the black-and-white statue test. Continuity reminder removed.
+
+**Decisions and reasoning**
+- The operator approved the triage sheet's proposals as a set: close the stale question,
+  fix the SDXL negative prompt, open Track 3. Slug EVAL; item split (define / run /
+  decide) chosen at close of session so the next one starts on T-EVAL-01.
+
+**Commits**
+- One housekeeping commit for the above.

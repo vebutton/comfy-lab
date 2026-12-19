@@ -31,7 +31,7 @@
   },
   "11": {
     "inputs": {
-      "text": "color, colored, lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature\n",
+      "text": "lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature\n",
       "clip": [
         "15",
         1
