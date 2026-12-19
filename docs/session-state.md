@@ -250,3 +250,46 @@
 
 **Commits**
 - One housekeeping commit for the above.
+
+## 2026-12-19 — Q&A session: cheat sheet, SSD ownership, Wan 2.2 download
+
+Started as question-only; the operator then asked for docs and commits.
+
+**Done**
+- Answered: the Studio test images came from the repo's own `workflows/*.api.json`,
+  sent with curl. API runs never appear in the UI's workflows; server history (in
+  memory) and the PNGs hold the API prompt only.
+- Answered: the browser's "Unsaved Workflow" was the frontend's built-in default graph
+  (fennec-ears prompt, found in the frontend package on the Studio). Unsaved tabs live in
+  each browser's local storage; saved workflows live on the server.
+- New `docs/comfyui-cheatsheet.md` (downloads, API, UI quirks, server control), linked
+  from CLAUDE.md.
+- `docs/setup.md` ownership note corrected (below).
+- Wan 2.2 TI2V 5B fp16, Wan 2.2 VAE, umT5-XXL fp8 registered (Apache 2.0, from the
+  Wan-AI and google/umt5-xxl model cards), then downloaded by the operator as `comfy`;
+  SHA-256 of all three matched Hugging Face; `/models/*` lists them.
+- The operator cloned the repo to a Mac Air; Claude there submitted SDXL and Klein runs
+  (`fennec_*`) over the API successfully.
+
+**Decisions and reasoning**
+- Downloads: `hf` into `/Volumes/LLM-2TB/comfyui/hf-staging` as `comfy`, then `mv` into
+  `models/<folder>/` and delete staging (option 1 of 3). Staging is needed because
+  `--local-dir` keeps the repo's `split_files/...` layout and adds `.cache/`. Inside
+  `comfyui/` because the volume root is root-owned. As `comfy` so files have one owner.
+  `curl` per file kept as the single-file alternative.
+- The web UI can't download to the server: its missing-model download goes to the
+  browser's machine. ComfyUI-Manager would, but isn't installed (left unscheduled).
+
+**Ruled out / found by testing**
+- The Air's long command failed creating `/Volumes/LLM-2TB/hf-staging`: the volume root
+  is genuinely `root:wheel` 775. `diskutil` shows owners **enabled**; the existing tree
+  shows as owned by the viewer only because M4-era files carry the "unknown" owner. New
+  files get a real owner. Earlier note ("owned by whoever is looking") was incomplete.
+- `hf` is `/opt/homebrew/bin/hf`, on `comfy`'s PATH in an interactive login, not in a
+  one-shot `ssh comfy-ts '…'` (PATH is `/usr/bin:/bin:…`). An earlier claim here that
+  it wasn't on PATH was wrong for interactive use.
+- The Air's command was also line-wrapped mid-command, which would have split it.
+
+**Commits**
+- `a72d7c6` cheat sheet, ownership, Wan registration; `5685695` Wan downloaded; plus
+  this housekeeping commit. All pushed.

@@ -119,21 +119,23 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-18, late):** Short triage session. Triage sheet v2 made (`reminders/`,
-gitignored). Track 3 (EVAL) opened with T-EVAL-01 → T-EVAL-03; the stale presenter
-question closed; the SDXL workflow's negative prompt no longer says "color". Earlier the
-same day Track 2 (STUDIO) finished: Klein 2 s / SDXL 8 s warm on the Studio. Klein for
-speed/photoreal, SDXL for artist styles or likeness.
+**Last (2026-12-19):** Q&A turned doc session. New `docs/comfyui-cheatsheet.md` (model
+downloads, API calls, UI quirks). Wan 2.2 TI2V 5B + VAE + umT5 fp8 downloaded to the
+SSD as `comfy` (hashes verified, registered, Apache 2.0); no Wan workflow run yet. SSD
+ownership corrected in `docs/setup.md`. A second clone on the Mac Air now drives the
+Studio too (its first API runs worked).
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
+   `git pull` first: the Air clone may have pushed.
 2. Generate on the Studio server (address in `CLAUDE.local.md`). Default to Klein
    (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes; SDXL for
    artist styles or likeness. Register any new model with its licence first.
-3. Any presenter workflows and notes go in `collateral/` (gitignored); nothing gets
-   committed until its licence is known (TODO.md §3).
+3. First Wan 2.2 5B video run (models are in place): save the workflow to `workflows/`
+   from server history, note timing in `docs/setup.md`.
 4. Track 3 (EVAL) is open: start with T-EVAL-01, defining the success test with the
-   operator (draft: three slide-ready images, faster than a hosted tool).
+   operator (draft: three slide-ready images, faster than a hosted tool). Decide whether
+   short video belongs in it.
 
 **Continuity reminders:**
 - The Klein 4B template (Desktop and browser UI) ships with the *base* pipeline active
@@ -163,6 +165,12 @@ speed/photoreal, SDXL for artist styles or likeness.
   change Desktop Settings → Storage and restart instead.
 - The operator shares screenshots by dropping them in `collateral/` (gitignored) — look
   there, newest first.
+- Two clones drive the Studio: this M4 and the Mac Air (since 2026-12-19). Each has its
+  own hand-copied `CLAUDE.local.md`. Pull before working, push after.
+- Model downloads: as `comfy` on the Studio, `hf` into `comfyui/hf-staging`, then move
+  into place — never staging at the SSD's top level (root-owned). See the cheat sheet.
+- Presenter workflows and notes go in `collateral/`; nothing is committed until its
+  licence is known (TODO.md §3).
 
 **Session continuity:** Next session is a cold start — re-read CLAUDE.md before doing
 anything. Sessions are never re-entered. End-of-session updates cover three layers: this
