@@ -14,8 +14,15 @@
     text_encoders/  clip/  clip_vision/
     vae/  loras/  controlnet/  upscale_models/  embeddings/
   ```
-- Ownership: every file on the drive shows as owned by whoever is looking, so any
-  account on the host (including `comfy`) reads and writes it without permission changes.
+- Ownership (checked 2026-12-19): the volume has owners **enabled**. Files made on the M4
+  carry the "unknown" owner, which macOS shows as whoever is looking, so `comfy` and the
+  admin account both read and write the existing tree (`comfyui/`, `models/`, `mlx/` …)
+  without permission changes. Two exceptions:
+  - The volume root is genuinely `root:wheel` 775: only root can create a folder at the
+    top level. Put working folders (e.g. download staging) under `comfyui/` instead.
+  - New files get a real owner: whoever downloads a model owns it, and the other
+    account needs `sudo` to move or delete it (reading is fine). Download as `comfy`.
+    How-to: [comfyui-cheatsheet.md](comfyui-cheatsheet.md).
 
 ## ComfyUI on the Studio (headless server)
 Installed 2026-12-18 (T-STUDIO-01, T-STUDIO-02). Runs as the hidden, non-admin `comfy`
