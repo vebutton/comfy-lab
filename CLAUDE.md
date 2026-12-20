@@ -57,9 +57,10 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
 - **Model storage:** the 2 TB external SSD (APFS, Thunderbolt), attached to the Studio.
   ComfyUI's `extra_model_paths.yaml` points at it, so moving machines means plugging the
   drive in and re-pointing — no re-downloading.
-- **Speed and memory:** at 1024, Klein takes ~2 s and SDXL ~8 s warm; ComfyUI holds ~2 GB
-  with both loaded. Memory is no longer the constraint, so larger models and short video
-  are worth trying — licence first, then check memory against the Studio's other services.
+- **Speed and memory:** with `--use-pytorch-cross-attention`, at 1024 Klein takes ~1.7 s
+  and SDXL ~4.4 s warm; Wan 2.2 5B makes a 720p, 5 s clip in ~4.3 min. Memory is shared
+  with oMLX: unload its large models before video work (two 100 GB+ models got ComfyUI
+  killed on 2026-12-19). Licence first for any new model.
 
 ## How to Work With This User
 - Quick and dirty is the point — favour getting something running over completeness.
@@ -123,14 +124,18 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-18, late):** Short triage session. Triage sheet v2 made (`reminders/`,
-gitignored). Track 3 (EVAL) opened with T-EVAL-01 → T-EVAL-03; the stale presenter
-question closed; the SDXL workflow's negative prompt no longer says "color". Earlier the
-same day Track 2 (STUDIO) finished: Klein 2 s / SDXL 8 s warm on the Studio. Klein for
-speed/photoreal, SDXL for artist styles or likeness.
+**Last (2026-12-19, MacBook Air clone, branch `air-setup`):** First video. Wan 2.2 TI2V
+5B downloaded and running: 720p × 5 s in ~4.3 min. Large clips (~27k tokens) came out as
+garbage under ComfyUI's default MPS attention; the server now starts with
+`--use-pytorch-cross-attention`, which fixes it and is fastest on every model (Klein
+1.7 s, SDXL 4.4 s). Workflow `workflows/wan2.2-5b-t2v-720p.*`. Handoff note for the
+original Mac in `collateral/air-handoff-2026-12-19.md` (setup.md + cheatsheet updates
+still to do). Earlier (2026-12-18): Track 3 (EVAL) opened; Klein for speed/photoreal,
+SDXL for artist styles or likeness.
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
+   If `air-setup` hasn't been merged yet, merge it first (from the Air: push it).
 2. Generate on the Studio server (address in `CLAUDE.local.md`). Default to Klein
    (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes; SDXL for
    artist styles or likeness. Register any new model with its licence first.
@@ -146,6 +151,11 @@ speed/photoreal, SDXL for artist styles or likeness.
 - Studio server: if model lists come back empty, it's Full Disk Access — test as the
   daemon, not over SSH (SSH has its own grant). After a uv Python upgrade, redo the
   firewall exception and Full Disk Access (`docs/setup.md` → Studio).
+- Check `/system_stats` argv for `--use-pytorch-cross-attention` before video work: the
+  default attention silently gives garbage Wan video at 720p × 121 frames. A different
+  attention option gives a different (valid) video from the same seed.
+- When editing UI-format JSON, update `widgets_values_named` too — the frontend prefers
+  it over `widgets_values` (subgraph nodes included).
 - Every API run carries its UI workflow (`extra_data.extra_pnginfo.workflow` in the
   `/prompt` body, edited to match the run), so the operator can load it from the Queue
   sidebar and it's embedded in the output — no "magic" background runs.

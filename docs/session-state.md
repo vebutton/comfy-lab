@@ -250,3 +250,43 @@
 
 **Commits**
 - One housekeeping commit for the above.
+
+## 2026-12-19 — MacBook Air clone: first video, attention fix
+
+**Done**
+- New thin-client clone on a MacBook Air (CLI), working on branch `air-setup`. The Air
+  uses the ComfyUI HTTP API only; Studio install changes stay with the operator or the
+  original Mac.
+- Fennec test (the browser's default prompt) run on Klein and SDXL; UI workflows saved
+  for each run.
+- Wan 2.2 TI2V 5B, its VAE and umT5-XXL fp8 downloaded to the SSD by the operator
+  (staging folder under `comfyui/`, since the volume root is root-owned). Template-based
+  workflow committed as `workflows/wan2.2-5b-t2v-720p.{ui,api}.json` (1280×704,
+  121 frames, 20 steps, CFG 5, uni_pc/simple, shift 8).
+- Every API run now embeds its UI workflow in `extra_data.extra_pnginfo.workflow`.
+- Diagnosed garbage output on the 720p × 5 s clip and fixed it with a startup option
+  (below). Final timings with `--use-pytorch-cross-attention`: Klein 1.73 s, SDXL
+  4.37 s warm at 1024; Wan 720p × 5 s 258 s (10.7 s/step).
+- Explainer page on how video generation works (private artifact) and a handoff note
+  for the original Mac (`collateral/`, gitignored).
+
+**Decisions and reasoning**
+- The first 5 s run vanished: macOS killed ComfyUI because oMLX had two 100 GB+ models
+  loaded. A local session-start hook on the Air now reminds the operator to unload oMLX
+  models first.
+- The 720p × 121-frame clip (~27,280 tokens) was garbage under the default
+  (sub-quadratic) attention, at 41 s/step. 720p × 49 frames (~11.4k tokens) and
+  544p × 121 frames (~15.8k tokens, 293 s) were fine.
+- Ruled out with staged sampling and latent dumps (steps 0/2/5/10/20): no NaN/Inf at any
+  stage, so not fp16 overflow. Tiled decode and a first-13-frame decode were also
+  garbage, so not the VAE. Damage depended on position (per-frame std ~2.1 → ~0.8).
+- Split attention fixed it but was slow (66 s/step, 23 min; images slower too). PyTorch
+  attention fixed it and was fastest everywhere, so it stays. `--force-fp32` /
+  `--bf16-unet` tests were not needed.
+- Same seed under a different attention option gives a different but valid video.
+- UI JSON: the frontend prefers `widgets_values_named`; edits to `widgets_values` alone
+  reopen showing the template's old prompts.
+
+**Commits**
+- On `air-setup` (local on the Air, not yet pushed): the Wan workflow and the
+  "API runs carry their UI workflow" rule; this housekeeping commit.

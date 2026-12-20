@@ -104,9 +104,9 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 
 | Operation | Cadence / trigger | Last run | Notes |
 |---|---|---|---|
-| Register new models and custom nodes | Whenever one is downloaded | 2026-11-03 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
+| Register new models and custom nodes | Whenever one is downloaded | 2026-12-19 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
 | Re-grant firewall and Full Disk Access for `comfy`'s Python | After any uv Python upgrade on the Studio | 2026-12-18 | Both are tied to the interpreter path; see `docs/setup.md` → Studio |
-| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-18 | Gitignored internal snapshot; refresh via `/atlas-overview` |
+| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-19 | Gitignored internal snapshot; refresh via `/atlas-overview` |
 
 ## 5. Unscheduled
 Ideas that came up but aren't committed work. No ID until promoted into a track.
@@ -114,7 +114,8 @@ Ideas that came up but aren't committed work. No ID until promoted into a track.
 - Try comfy-cli alongside the Desktop app (custom nodes, model downloads, running workflows).
 - Try a community ComfyUI MCP server.
 - Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB: too much for the M4, fine on the Studio. Check its licence first.
-- Short video clips with a small model (e.g. the lighter Wan variant).
+- Short video: Wan 2.2 TI2V 5B text-to-video works (2026-12-19; 720p × 5 s ≈ 4.3 min). Next: image-to-video from a generated still.
+- Music generation (e.g. ACE-Step 1.5). Check its licence first.
 
 ## 6. Archive
 Closed items whose resolution no longer informs current work.
