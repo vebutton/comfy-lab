@@ -11,4 +11,4 @@ done
 [[ -d $SSD ]] || { echo "$(date) SSD not mounted: $SSD" >&2; exit 1; }
 /sbin/ifconfig | grep -q "inet $TS_IP " || { echo "$(date) Tailscale address $TS_IP not up" >&2; exit 1; }
 cd /Users/comfy/ComfyUI || exit 1
-exec /Users/comfy/ComfyUI/.venv/bin/python main.py --listen 127.0.0.1,$TS_IP --port 8188
+exec /Users/comfy/ComfyUI/.venv/bin/python main.py --use-pytorch-cross-attention --listen 127.0.0.1,$TS_IP --port 8188
