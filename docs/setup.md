@@ -35,6 +35,14 @@ the Studio.
 - **Address:** `http://<studio-ip>:8188`, browser UI and API on the same port. Listens on
   `127.0.0.1` and the Studio's Tailscale address only. The real address is in
   `CLAUDE.local.md`.
+- **Start option `--use-pytorch-cross-attention`** (in `~comfy/run-comfyui.sh`, since
+  2026-12-19; found on the Air clone). ComfyUI's default attention on MPS (sub-quadratic)
+  silently produces garbage on large Wan clips: coloured static at 720p × 121 frames
+  (~27k tokens per attention pass), fine below ~16k. No NaN/Inf in the latents and the
+  VAE was ruled out; changing only the attention option fixed it. PyTorch attention is
+  also the fastest option on every model tried (1.2–2× on images). `--use-split-cross-attention`
+  was clean but 6× slower on Wan. A different attention option gives a different (still
+  valid) result from the same seed. Check `/system_stats` argv before video work.
 - **Models:** `~comfy/ComfyUI/extra_model_paths.yaml` points at `/Volumes/LLM-2TB/comfyui/`
   with `is_default: true`, so downloads land on the SSD.
 - **Output:** `~comfy/ComfyUI/output/` on the Studio's internal disk. Fetch results with
@@ -126,7 +134,16 @@ the first run after `POST /free`, so it includes loading the models from the SSD
 | SDXL cold | 14.4 s | 154 s (after `/free`) | ~11× |
 | SDXL warm | 7.8 s | 146.7 s | ~19× |
 
-Memory is no constraint here: ComfyUI sat at about 2 GB resident after the runs, and both
-models can stay loaded alongside the other services. `/free` is only needed to measure a
+With `--use-pytorch-cross-attention` (2026-12-19, measured from the Air):
+
+| Run | Default attention | `--use-split-cross-attention` | `--use-pytorch-cross-attention` |
+|---|---|---|---|
+| Klein 1024 warm | 2.08 s | 2.25 s | **1.73 s** (cold 5.8 s) |
+| SDXL 1024 warm | 7.74 s | 8.8 s | **4.37 s** (cold 6.2 s) |
+| Wan 2.2 5B, 1280×704 × 121 frames (5 s), 20 steps | garbage, 41 s/step | clean, 66 s/step (~23 min) | **clean, 10.7 s/step (258 s)** |
+
+Memory is shared with oMLX. Klein and SDXL together hold about 2 GB, but on 2026-12-19
+macOS killed ComfyUI mid-video while oMLX had two 100 GB+ models loaded: unload oMLX's large
+models before video work (`comfyui-cheatsheet.md` → Before a session). `/free` is only needed to measure a
 cold start. Outputs stay on the Studio (`~comfy/ComfyUI/output/`); fetch them with
 `curl -o <file> "<base>/view?filename=<name>&type=output"`.

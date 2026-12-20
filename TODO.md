@@ -92,6 +92,13 @@ Each one names the item that will resolve it, or is marked accepted risk.
   overtaken: the event has passed and no presenter list was recorded. New models and
   nodes are registered as they arrive (§4).
 - ~~**Desktop app API port** — 8000 or 8188?~~ Resolved by T-EVENT-02: 8188.
+- **How do branches work across machines?** The Air works on its own branch
+  (`air-setup`); the M4 committed straight to `main` until 2026-12-20, when it merged
+  `air-setup` on a branch instead. The Air session wrote "repo changes go on a branch and
+  land through a PR, never straight to `main`" into CLAUDE.md → Environment. Still to agree:
+  who lands changes on `main`, PR or local merge, branch naming, and how
+  `docs/session-state.md` and the CLAUDE.md brief avoid conflicting every time. To discuss
+  next session.
 - **Can presenter content be committed to a public repo?** Depends on what they share and
   under what licence. Until known, keep it in `collateral/` (gitignored).
 - **Is running personal tooling on this machine fine with the employer?** Quick policy
@@ -114,8 +121,9 @@ Ideas that came up but aren't committed work. No ID until promoted into a track.
 - Try comfy-cli alongside the Desktop app (custom nodes, model downloads, running workflows).
 - Try a community ComfyUI MCP server.
 - Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB: too much for the M4, fine on the Studio. Check its licence first.
-- Short video clips with a small model: Wan 2.2 TI2V 5B is downloaded and registered (2026-12-19); no workflow run yet.
-- Music with ACE-Step 1.5 (suggested on the Air). Check its licence before downloading.
+- Short video: Wan 2.2 TI2V 5B text-to-video and image-to-video both work (2026-12-19; 5 s ≈ 4.5 min at ~0.9 MP). Workflows in `workflows/wan2.2-5b-*`.
+- Music: ACE-Step 1.5 turbo is downloaded and registered (MIT, 2026-12-20); no run recorded yet. Template: "ACE-Step 1.5 Music Generation AIO".
+- Dizzy Saucer v2 polish: real sound (ACE-Step or another audio model), fix the saucer caps' moving reflections by compositing, decide where to share it.
 - Install ComfyUI-Manager on the Studio so models can be downloaded from the browser UI (today only `hf`/`curl` over SSH).
 
 ## 6. Archive

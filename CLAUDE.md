@@ -57,9 +57,10 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
 - **Model storage:** the 2 TB external SSD (APFS, Thunderbolt), attached to the Studio.
   ComfyUI's `extra_model_paths.yaml` points at it, so moving machines means plugging the
   drive in and re-pointing — no re-downloading.
-- **Speed and memory:** at 1024, Klein takes ~2 s and SDXL ~8 s warm; ComfyUI holds ~2 GB
-  with both loaded. Memory is no longer the constraint, so larger models and short video
-  are worth trying — licence first, then check memory against the Studio's other services.
+- **Speed and memory:** with `--use-pytorch-cross-attention`, at 1024 Klein takes ~1.7 s
+  and SDXL ~4.4 s warm; Wan 2.2 5B makes a 720p, 5 s clip in ~4.3 min. Memory is shared
+  with oMLX: unload its large models before video work (two 100 GB+ models got ComfyUI
+  killed on 2026-12-19). Licence first for any new model.
 
 ## How to Work With This User
 - Quick and dirty is the point — favour getting something running over completeness.
@@ -72,6 +73,10 @@ Claude Code CLI. Claude Code drives ComfyUI two ways:
 - Account: either Claude login is fine for comfy-lab (the operator's call, 2026-12-18);
   don't flag a mismatch. Commits must still use the personal git email (see
   `CLAUDE.local.md`).
+- Machines: the M4 (original), and a MacBook Air M1 clone (CLI, 2026-12-19). Clones on
+  other laptops are thin clients for running ComfyUI sessions against the Studio, not for
+  changing the repo. Any repo change goes on a branch and lands through a pull request —
+  never commit straight to `main`.
 
 ---
 
@@ -119,22 +124,26 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-19):** Q&A turned doc session. New `docs/comfyui-cheatsheet.md` (model
-downloads, API calls, UI quirks). Wan 2.2 TI2V 5B + VAE + umT5 fp8 downloaded to the
-SSD as `comfy` (hashes verified, registered, Apache 2.0); no Wan workflow run yet. SSD
-ownership corrected in `docs/setup.md`. A second clone on the Mac Air now drives the
-Studio too (its first API runs worked).
+**Last (2026-12-20, M4):** Merged the Air's `air-setup` branch (on branch
+`merge-air-setup`) and applied its handoff: the PyTorch-attention start option recorded in
+`docs/setup.md` and `studio/`, video notes in the cheat sheet, ACE-Step 1.5 registered (MIT,
+hash verified). From the Air (2026-12-19/20): Wan 2.2 5B text- and image-to-video work
+(720p × 5 s in ~4.3 min); the default MPS attention gave garbage on large clips, fixed
+by `--use-pytorch-cross-attention`; a first 6 s comedy short ("Dizzy Saucer", Klein
+stills → Wan i2v → ffmpeg; working files in the Air's gitignored `output/saucer/`).
+Workflows: `workflows/wan2.2-5b-{t2v-720p,i2v}.*`, `workflows/flux2-klein-4b-reference-1024.*`.
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
-   `git pull` first: the Air clone may have pushed. Then ask the operator to check oMLX's
-   loaded models on the Studio and unload any large ones before generating (commands in
-   `docs/comfyui-cheatsheet.md` → Before a session).
+   `git fetch` and check other machines' branches first. Then ask the operator to check
+   oMLX's loaded models on the Studio and unload any large ones before generating
+   (commands in `docs/comfyui-cheatsheet.md` → Before a session).
 2. Generate on the Studio server (address in `CLAUDE.local.md`). Default to Klein
    (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes; SDXL for
    artist styles or likeness. Register any new model with its licence first.
-3. First Wan 2.2 5B video run (models are in place): save the workflow to `workflows/`
-   from server history, note timing in `docs/setup.md`.
+3. Discuss with the operator how branches work across machines (M4, Air): who lands
+   changes on `main`, branch naming, PR or local merge. The Environment "Machines" rule
+   was written on the Air; confirm how it applies to the M4 (TODO.md §3).
 4. Track 3 (EVAL) is open: start with T-EVAL-01, defining the success test with the
    operator (draft: three slide-ready images, faster than a hosted tool). Decide whether
    short video belongs in it.
@@ -146,6 +155,19 @@ Studio too (its first API runs worked).
 - Studio server: if model lists come back empty, it's Full Disk Access — test as the
   daemon, not over SSH (SSH has its own grant). After a uv Python upgrade, redo the
   firewall exception and Full Disk Access (`docs/setup.md` → Studio).
+- Check `/system_stats` argv for `--use-pytorch-cross-attention` before video work: the
+  default attention silently gives garbage Wan video at 720p × 121 frames. A different
+  attention option gives a different (valid) video from the same seed.
+- Video craft (Wan 5B on the Studio): one simple action per clip; chain shots from the
+  previous clip's last frame; crop a still to set a shot's framing before using it as a
+  reference; reuse a seed with softer wording to tone motion down; flip a clip to reverse
+  a turn; rotating parts need asymmetric features (mixed-size portholes) or no spin shows;
+  check every take frame by frame for extra limbs and identity drift.
+- When editing UI-format JSON, update `widgets_values_named` too — the frontend prefers
+  it over `widgets_values` (subgraph nodes included).
+- Every API run carries its UI workflow (`extra_data.extra_pnginfo.workflow` in the
+  `/prompt` body, edited to match the run), so the operator can load it from the Queue
+  sidebar and it's embedded in the output — no "magic" background runs.
 - API-submitted runs don't appear on the canvas, only in the Queue/Assets sidebar. Files
   land in `~comfy/ComfyUI/output/` on the Studio: fetch with `/view` into `output/`
   (gitignored) and `open` them for the operator.

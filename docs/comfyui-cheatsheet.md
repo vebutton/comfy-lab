@@ -59,10 +59,26 @@ rm -rf $T
 
 ## Run and fetch (API)
 - Submit an API-format workflow: `curl -X POST http://<studio-ip>:8188/prompt -H 'Content-Type: application/json' -d "{\"prompt\": $(cat workflows/<name>.api.json)}"`
+- Carry the UI workflow too, so the run can be opened from the Queue sidebar and is
+  embedded in the output: body `{"prompt": <api>, "extra_data": {"extra_pnginfo": {"workflow": <ui>}}}`,
+  with the UI JSON edited to match the run.
 - Change the seed every time, or the cached result comes back.
 - Fetch: `curl -o output/<file> "http://<studio-ip>:8188/view?filename=<file>&type=output"`
 - Recent runs: `GET /history`. It lives in memory and is cleared when the server restarts.
 - Unload models: `curl -X POST :8188/free -H 'Content-Type: application/json' -d '{"unload_models":true,"free_memory":true}'`
+
+## Video (Wan 2.2 5B)
+- Workflows: `workflows/wan2.2-5b-t2v-720p.*` (text-to-video), `workflows/wan2.2-5b-i2v.*`
+  (image-to-video: set width/height to the image's shape).
+- Speed: 720p (1280×704) × 121 frames = 5 s at 24 fps, 20 steps ≈ 4.3 min (10.7 s/step).
+- Needs `--use-pytorch-cross-attention` (check `/system_stats` argv): the default attention
+  gives coloured static on large clips. Free oMLX memory first (top of this sheet).
+- Craft: one simple action per clip; chain shots from the previous clip's last frame;
+  check every take frame by frame for extra limbs and identity drift.
+
+## Music (ACE-Step 1.5)
+- Template "ACE-Step 1.5 Music Generation AIO"; turbo model, ~8 steps; 10 s to 10 min.
+  Apple Silicon speed not measured yet.
 
 ## Browser UI quirks
 - API runs don't appear on the canvas, only in the Queue/Assets sidebar.
@@ -71,6 +87,8 @@ rm -rf $T
   gigantic fennec ears" prompt and a checkpoint we don't have. Swap the models in to use it.
 - Workflows you **Save** in the UI go to the server (`~comfy/ComfyUI/user/default/workflows/`),
   so they're shared by every machine that opens the UI.
+- Editing UI-format JSON by hand: change `widgets_values_named` as well as
+  `widgets_values` — the frontend prefers the named one (subgraph nodes included).
 - Klein template: the *base* pipeline is active and *distilled* is bypassed. Swap them
   (⌘B), Save Image nodes included.
 
