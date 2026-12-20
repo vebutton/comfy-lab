@@ -92,6 +92,13 @@ Each one names the item that will resolve it, or is marked accepted risk.
   overtaken: the event has passed and no presenter list was recorded. New models and
   nodes are registered as they arrive (§4).
 - ~~**Desktop app API port** — 8000 or 8188?~~ Resolved by T-EVENT-02: 8188.
+- **How do branches work across machines?** The Air works on its own branch
+  (`air-setup`); the M4 committed straight to `main` until 2026-12-20, when it merged
+  `air-setup` on a branch instead. The Air session wrote "repo changes go on a branch and
+  land through a PR, never straight to `main`" into CLAUDE.md → Environment. Still to agree:
+  who lands changes on `main`, PR or local merge, branch naming, and how
+  `docs/session-state.md` and the CLAUDE.md brief avoid conflicting every time. To discuss
+  next session.
 - **Can presenter content be committed to a public repo?** Depends on what they share and
   under what licence. Until known, keep it in `collateral/` (gitignored).
 - **Is running personal tooling on this machine fine with the employer?** Quick policy
