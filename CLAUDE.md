@@ -124,8 +124,8 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-20, M4):** Merged the Air's `air-setup` branch (on branch
-`merge-air-setup`) and applied its handoff: the PyTorch-attention start option recorded in
+**Last (2026-12-20, M4):** Merged the Air's `air-setup` branch into `main` through PR #2
+(first change landed by pull request) and applied its handoff: the PyTorch-attention start option recorded in
 `docs/setup.md` and `studio/`, video notes in the cheat sheet, ACE-Step 1.5 registered (MIT,
 hash verified). From the Air (2026-12-19/20): Wan 2.2 5B text- and image-to-video work
 (720p × 5 s in ~4.3 min); the default MPS attention gave garbage on large clips, fixed
@@ -142,8 +142,10 @@ Workflows: `workflows/wan2.2-5b-{t2v-720p,i2v}.*`, `workflows/flux2-klein-4b-ref
    (`workflows/flux2-klein-4b-distilled-1024.*`) for speed and photoreal scenes; SDXL for
    artist styles or likeness. Register any new model with its licence first.
 3. Discuss with the operator how branches work across machines (M4, Air): who lands
-   changes on `main`, branch naming, PR or local merge. The Environment "Machines" rule
-   was written on the Air; confirm how it applies to the M4 (TODO.md §3).
+   changes on `main`, branch naming, PR or local merge, what happens to `air-setup`
+   (still on GitHub and the Air, fully merged). The Environment "Machines" rule was
+   written on the Air; until agreed, the M4 follows it too: branch → PR → merge
+   (TODO.md §3).
 4. Track 3 (EVAL) is open: start with T-EVAL-01, defining the success test with the
    operator (draft: three slide-ready images, faster than a hosted tool). Decide whether
    short video belongs in it.

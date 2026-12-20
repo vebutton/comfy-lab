@@ -372,3 +372,37 @@ Started as question-only; the operator then asked for docs and commits.
 
 **Commits**
 - On `air-setup`: the reference workflow and this housekeeping.
+
+## 2026-12-20 — M4: merge the Air's branch, apply its handoff
+
+**Done**
+- Read the Air's handoff (`collateral/air-handoff-2026-12-19.md`). `air-setup` had been
+  pushed with two more commits than the note listed (Wan i2v workflow, Klein reference
+  workflow, Dizzy Saucer housekeeping).
+- Merged `origin/air-setup` on branch `merge-air-setup`; four conflicts (CLAUDE.md brief,
+  TODO.md unscheduled, models.md Wan rows, session-state.md appends). Kept `main`'s
+  verified Wan hashes; combined the rest. Workflow JSON scanned for personal details:
+  clean.
+- Verified on the Studio: `~comfy/run-comfyui.sh` and the live argv carry
+  `--use-pytorch-cross-attention`; the split option is gone. Repo copy
+  `studio/run-comfyui.sh` updated to match.
+- `docs/setup.md`: the attention option and its reason, the Air's timing table, the oMLX
+  memory clash. Cheat sheet: video and music sections, UI workflow in API runs,
+  `widgets_values_named`.
+- ACE-Step 1.5 turbo AIO registered: MIT (per its GitHub repo), SHA-256 measured on the
+  Air matches Hugging Face's.
+- Landed as PR #2 (merge commit `a2237be`), branch deleted. TODO.md §3 gains the
+  branches-across-machines question.
+
+**Decisions and reasoning**
+- Merged on a branch and through a PR rather than straight to `main`: the Air had
+  written a branch-and-PR rule into CLAUDE.md → Environment, and how it applies to the M4
+  is not yet agreed. The operator chose push → PR → merge. This housekeeping followed
+  the same path.
+- `air-setup` left in place on GitHub and the Air: it's the Air's branch; its fate is
+  part of the branching discussion.
+- The CLAUDE.md brief dropped the Air's "first Wan run" pickup (done on the Air).
+
+**Commits**
+- `406ba1a` merge + handoff, `f1dc3c6` TODO question, `a2237be` PR #2 merge; plus this
+  housekeeping PR.

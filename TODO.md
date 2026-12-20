@@ -93,8 +93,8 @@ Each one names the item that will resolve it, or is marked accepted risk.
   nodes are registered as they arrive (§4).
 - ~~**Desktop app API port** — 8000 or 8188?~~ Resolved by T-EVENT-02: 8188.
 - **How do branches work across machines?** The Air works on its own branch
-  (`air-setup`); the M4 committed straight to `main` until 2026-12-20, when it merged
-  `air-setup` on a branch instead. The Air session wrote "repo changes go on a branch and
+  (`air-setup`); the M4 committed straight to `main` until 2026-12-20, then landed the `air-setup`
+  merge and that day's housekeeping through PRs. The Air session wrote "repo changes go on a branch and
   land through a PR, never straight to `main`" into CLAUDE.md → Environment. Still to agree:
   who lands changes on `main`, PR or local merge, branch naming, and how
   `docs/session-state.md` and the CLAUDE.md brief avoid conflicting every time. To discuss
@@ -111,9 +111,9 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 
 | Operation | Cadence / trigger | Last run | Notes |
 |---|---|---|---|
-| Register new models and custom nodes | Whenever one is downloaded | 2026-12-19 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
+| Register new models and custom nodes | Whenever one is downloaded | 2026-12-20 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
 | Re-grant firewall and Full Disk Access for `comfy`'s Python | After any uv Python upgrade on the Studio | 2026-12-18 | Both are tied to the interpreter path; see `docs/setup.md` → Studio |
-| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-19 | Gitignored internal snapshot; refresh via `/atlas-overview` |
+| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-20 | Gitignored internal snapshot; refresh via `/atlas-overview` |
 
 ## 5. Unscheduled
 Ideas that came up but aren't committed work. No ID until promoted into a track.
