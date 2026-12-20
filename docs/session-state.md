@@ -294,3 +294,38 @@
 **Commits**
 - On `air-setup` (local on the Air, not yet pushed): the Wan workflow and the
   "API runs carry their UI workflow" rule; this housekeeping commit.
+
+## 2026-12-19/20 (late) — MacBook Air clone: "Dizzy Saucer", a 6 s comedy clip
+
+**Done**
+- Image-to-video from the Klein fennec still (960×960, 264 s); `workflows/wan2.2-5b-i2v.*`.
+- A 6 s square comedy clip from the operator's old Vine idea (inspired by 1950s saucer
+  films and the broom-spin prank): a saucer spins over a city park, a friendly
+  pointed-eared visitor steps out, sways dizzily, corkscrews flat on his back, and cartoon
+  stars circle his head. Built shot by shot: Klein keyframes → Wan 5B image-to-video
+  (2–4 s takes, 3–4 versions each) → ffmpeg trim/speed/concat, drawn stars, and
+  placeholder sound synthesised with ffmpeg (theremin glide, slide whistle, thump,
+  chirps). Files, beat sheet and cut recipe in `output/saucer/` (gitignored).
+- `workflows/flux2-klein-4b-reference-1024.*`: Klein with `ReferenceLatent` reference
+  images (sketch → photoreal; scene + character in one frame). UI JSON generated from the
+  API graph by a small converter (`output/saucer/tools/api2ui.py`).
+- Shared whiteboard artifact for the operator's sketch; the saucer design came from it.
+
+**Decisions and reasoning**
+- Process: the operator directs (picks from contact sheets, gives notes); Claude
+  proposes, recommends one, and checks each take frame by frame. Treatments that did not
+  work: 1950s B&W (visitors read as menacing), silver elf visitors (toy-like), gold eyes
+  (invisible at a distance); pointed ears won.
+- Spin visibility: a symmetric disc or identical portholes shows no rotation; the
+  operator's hand-drawn mixed-size portholes made it visible. Wan treats the saucer as
+  one object, so the stationary caps' reflections still move; accepted for v1 (fix
+  later by stabilising and patching the caps).
+- Shot 3 took five rounds: a crash fall (too severe) → slow spiral in one prompt (no
+  spin) → split into 3a sway + 3b sink → "turn" read as deliberate, so prompt the sway
+  from the hips (research on alcohol postural sway) → too wild, then the same seed with
+  gentler wording got it.
+- Video model limits seen: chained actions in one prompt fail; camera follows falls even
+  when told static; extra limbs and identity drift (hair, suit colour) in some takes.
+
+**Commits**
+- On `air-setup`: the reference workflow and this housekeeping.

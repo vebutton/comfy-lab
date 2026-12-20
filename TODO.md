@@ -116,6 +116,7 @@ Ideas that came up but aren't committed work. No ID until promoted into a track.
 - Try Z-Image Turbo (the Desktop default template). bf16 needs 19 GB: too much for the M4, fine on the Studio. Check its licence first.
 - Short video: Wan 2.2 TI2V 5B text-to-video and image-to-video both work (2026-12-19; 5 s ≈ 4.5 min at ~0.9 MP). Workflows in `workflows/wan2.2-5b-*`.
 - Music generation (e.g. ACE-Step 1.5). Check its licence first.
+- Dizzy Saucer v2 polish: real sound (needs an audio model on the Studio), fix the saucer caps' moving reflections by compositing, decide where to share it.
 
 ## 6. Archive
 Closed items whose resolution no longer informs current work.

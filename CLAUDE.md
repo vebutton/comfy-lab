@@ -124,8 +124,14 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-19, MacBook Air clone, branch `air-setup`):** First video. Wan 2.2 TI2V
-5B downloaded and running: 720p × 5 s in ~4.3 min. Large clips (~27k tokens) came out as
+**Last (2026-12-20, MacBook Air clone, branch `air-setup`):** First short film. A 6 s
+square comedy clip ("Dizzy Saucer": a saucer lands, the visitor steps out dizzy from the
+spin and corkscrews flat, with cartoon stars) made shot by shot: Klein stills → Wan
+image-to-video → ffmpeg edit, stars and placeholder synthesised sound. The operator
+directed; it made him laugh. Everything lives in `output/saucer/` (gitignored): `beats.md`
+(beat sheet, locked choices, cut recipe), helper scripts in `tools/`. New workflow
+`workflows/flux2-klein-4b-reference-1024.*` (Klein with reference images: sketch → image,
+character consistency). Earlier (2026-12-19): Wan 2.2 TI2V 5B downloaded and running: 720p × 5 s in ~4.3 min. Large clips (~27k tokens) came out as
 garbage under ComfyUI's default MPS attention; the server now starts with
 `--use-pytorch-cross-attention`, which fixes it and is fastest on every model (Klein
 1.7 s, SDXL 4.4 s). Workflows `workflows/wan2.2-5b-t2v-720p.*` (text-to-video)
@@ -155,6 +161,11 @@ SDXL for artist styles or likeness.
 - Check `/system_stats` argv for `--use-pytorch-cross-attention` before video work: the
   default attention silently gives garbage Wan video at 720p × 121 frames. A different
   attention option gives a different (valid) video from the same seed.
+- Video craft (Wan 5B on the Studio): one simple action per clip; chain shots from the
+  previous clip's last frame; crop a still to set a shot's framing before using it as a
+  reference; reuse a seed with softer wording to tone motion down; flip a clip to reverse
+  a turn; rotating parts need asymmetric features (mixed-size portholes) or no spin shows;
+  check every take frame by frame for extra limbs and identity drift.
 - When editing UI-format JSON, update `widgets_values_named` too — the frontend prefers
   it over `widgets_values` (subgraph nodes included).
 - Every API run carries its UI workflow (`extra_data.extra_pnginfo.workflow` in the
