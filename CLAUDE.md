@@ -128,7 +128,8 @@ existing track** or **must stand alone**.
 5B downloaded and running: 720p × 5 s in ~4.3 min. Large clips (~27k tokens) came out as
 garbage under ComfyUI's default MPS attention; the server now starts with
 `--use-pytorch-cross-attention`, which fixes it and is fastest on every model (Klein
-1.7 s, SDXL 4.4 s). Workflow `workflows/wan2.2-5b-t2v-720p.*`. Handoff note for the
+1.7 s, SDXL 4.4 s). Workflows `workflows/wan2.2-5b-t2v-720p.*` (text-to-video)
+and `workflows/wan2.2-5b-i2v.*` (image-to-video: set width/height to the image's shape). Handoff note for the
 original Mac in `collateral/air-handoff-2026-12-19.md` (setup.md + cheatsheet updates
 still to do). Earlier (2026-12-18): Track 3 (EVAL) opened; Klein for speed/photoreal,
 SDXL for artist styles or likeness.

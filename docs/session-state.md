@@ -270,6 +270,10 @@
 - Explainer page on how video generation works (private artifact) and a handoff note
   for the original Mac (`collateral/`, gitignored).
 
+- Image-to-video from the Klein fennec still: 960×960 × 121 frames, 264 s, clean (she
+  waves; the start image pins frame 1). Saved as `workflows/wan2.2-5b-i2v.{ui,api}.json`
+  with usage notes in its Markdown note.
+
 **Decisions and reasoning**
 - The first 5 s run vanished: macOS killed ComfyUI because oMLX had two 100 GB+ models
   loaded. A local session-start hook on the Air now reminds the operator to unload oMLX
