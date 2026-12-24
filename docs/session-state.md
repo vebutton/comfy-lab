@@ -406,3 +406,30 @@ Started as question-only; the operator then asked for docs and commits.
 **Commits**
 - `406ba1a` merge + handoff, `f1dc3c6` TODO question, `a2237be` PR #2 merge; plus this
   housekeeping PR.
+
+## 2026-12-23 — M4: Atlas overview v3, Track 3 reframe deferred
+
+**Done**
+- Refreshed `.atlas/overview.md` (gitignored) from schema v1 to v3 with the operator's new
+  intent interview (2026-12-23): Accomplishments → Evidence (dated, newest first), Next
+  milestones split out, two candidate wins proposed (Dizzy Saucer as a first video;
+  local 720p × 5 s video in ~4.3 min with the attention fix).
+- Removed two derived numbers the old overview had (a "2.3× faster" ratio and summed
+  download sizes); the sources don't state them.
+- Reframed the summary, "What it is" and context lines around the intent: owning the
+  output of local models and exploring the Studio beyond LLMs lead; the slide need was
+  smaller than expected. `role_fit` set to ai-lead and presales (operator's answer).
+
+**Decisions and reasoning**
+- Proposed reframing Track 3 around graphics for the next non-customer presentation
+  (close T-EVAL-01 → 03 as superseded; open T-EVAL-04 brief, T-EVAL-05 generate,
+  T-EVAL-06 embed, present and record). The operator deferred it: the intent is closest
+  to the truth but they want to think more, so no track or item changes and only
+  minimal edits to the overview.
+- Open in the overview: something public to show (outputs are gitignored), the link to
+  the video-generation explainer artifact (made on the Air, 2026-12-19), and whether
+  comfy-lab and comfy-lab-play merge.
+
+**Commits**
+- This housekeeping, on branch `session-housekeeping-20261223` via PR.
+

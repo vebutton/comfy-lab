@@ -124,14 +124,13 @@ existing track** or **must stand alone**.
 > Forward-looking operating context only. Archaeology lives in `docs/session-state.md`.
 > Task state is not kept here: open items, progress and recurring work live in `TODO.md`.
 
-**Last (2026-12-20, M4):** Merged the Air's `air-setup` branch into `main` through PR #2
-(first change landed by pull request) and applied its handoff: the PyTorch-attention start option recorded in
-`docs/setup.md` and `studio/`, video notes in the cheat sheet, ACE-Step 1.5 registered (MIT,
-hash verified). From the Air (2026-12-19/20): Wan 2.2 5B text- and image-to-video work
-(720p × 5 s in ~4.3 min); the default MPS attention gave garbage on large clips, fixed
-by `--use-pytorch-cross-attention`; a first 6 s comedy short ("Dizzy Saucer", Klein
-stills → Wan i2v → ffmpeg; working files in the Air's gitignored `output/saucer/`).
-Workflows: `workflows/wan2.2-5b-{t2v-720p,i2v}.*`, `workflows/flux2-klein-4b-reference-1024.*`.
+**Last (2026-12-23, M4):** Short session, no generation. Refreshed `.atlas/overview.md` to
+schema v3 against the operator's new intent interview (2026-12-23): the purpose is owning the
+output of local models and exploring what the Studio can do, not a time-boxed keep/drop
+evaluation. The next milestone it names is graphics embedded in the next non-customer
+presentation. A Track 3 reframe around that presentation was proposed and **deferred**: the
+operator is still thinking it over, so Track 3 and TODO.md are unchanged. Before that
+(2026-12-20): Air branch merged via PR #2; Wan 2.2 5B video works; "Dizzy Saucer" short made.
 
 **Next session — pick up here:**
 1. Cold start — re-read CLAUDE.md and CLAUDE.local.md. Consult docs/session-state.md on demand.
@@ -146,9 +145,10 @@ Workflows: `workflows/wan2.2-5b-{t2v-720p,i2v}.*`, `workflows/flux2-klein-4b-ref
    (still on GitHub and the Air, fully merged). The Environment "Machines" rule was
    written on the Air; until agreed, the M4 follows it too: branch → PR → merge
    (TODO.md §3).
-4. Track 3 (EVAL) is open: start with T-EVAL-01, defining the success test with the
-   operator (draft: three slide-ready images, faster than a hosted tool). Decide whether
-   short video belongs in it.
+4. Track 3 (EVAL) is open: the operator is deciding whether to reframe it around the next
+   presentation's graphics (proposal: close T-EVAL-01 → 03, open T-EVAL-04 pick the deck and
+   list graphics, T-EVAL-05 generate them, T-EVAL-06 embed, present, record what worked).
+   Don't change Track 3 until they decide (TODO.md §3).
 
 **Continuity reminders:**
 - The Klein 4B template (Desktop and browser UI) ships with the *base* pipeline active

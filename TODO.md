@@ -85,7 +85,9 @@
 Each one names the item that will resolve it, or is marked accepted risk.
 
 - **What counts as success?** One concrete test, e.g. three slide-ready images faster
-  than a hosted tool. Resolved by T-EVAL-01.
+  than a hosted tool. Resolved by T-EVAL-01. On 2026-12-23 a reframe of Track 3 around
+  graphics for the next non-customer presentation was proposed; the operator is still
+  deciding, so the items stay as they are.
 - **Which model licences allow work use?** Flux Dev is non-commercial. Resolved per model
   as each lands in `docs/models.md` (T-EVENT-04, T-EVENT-06).
 - ~~**Which custom nodes and models will the presenters need?**~~ Closed 2026-12-18 as
@@ -113,7 +115,7 @@ Recurring work: no IDs, no checkboxes, tracked by last-run date.
 |---|---|---|---|
 | Register new models and custom nodes | Whenever one is downloaded | 2026-12-20 | `docs/models.md` (with licence), `docs/custom-nodes.md` |
 | Re-grant firewall and Full Disk Access for `comfy`'s Python | After any uv Python upgrade on the Studio | 2026-12-18 | Both are tied to the interpreter path; see `docs/setup.md` → Studio |
-| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-20 | Gitignored internal snapshot; refresh via `/atlas-overview` |
+| Refresh `.atlas/overview.md` | End of any session that moved the project | 2026-12-23 | Gitignored internal snapshot; refresh via `/atlas-overview` |
 
 ## 5. Unscheduled
 Ideas that came up but aren't committed work. No ID until promoted into a track.
